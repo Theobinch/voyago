@@ -1,22 +1,27 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import Button from '../../components/Button/Button.jsx';
-import TextField from '../../components/TextField/TextField.jsx';
-import AuthLayout from '../../components/AuthLayout/AuthLayout.jsx';
+import Button from '../../components/Button/Button.tsx';
+import TextField from '../../components/TextField/TextField.tsx';
+import AuthLayout from '../../components/AuthLayout/AuthLayout.tsx';
 import styles from './LoginPage.module.css';
 
+interface LoginForm {
+  email: string;
+  password: string;
+}
+
 function LoginPage() {
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<LoginForm>({
     email: '',
     password: '',
   });
 
-  const handleChange = (event) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // TODO: appeler le service de connexion une fois le backend prêt
     console.log(form);

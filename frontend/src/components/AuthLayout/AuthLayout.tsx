@@ -1,7 +1,14 @@
-import TravelBackground from '../TravelBackground/TravelBackground.jsx';
+import type { ReactNode } from 'react';
+import TravelBackground from '../TravelBackground/TravelBackground.tsx';
 import styles from './AuthLayout.module.css';
 
-function AuthLayout({ title, subtitle, children }) {
+interface AuthLayoutProps {
+  title: string;
+  subtitle: string;
+  children: ReactNode;
+}
+
+function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
   return (
     <div className={styles.page}>
       <TravelBackground />

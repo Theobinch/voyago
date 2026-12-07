@@ -1,11 +1,20 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Button from '../../components/Button/Button.jsx';
-import TextField from '../../components/TextField/TextField.jsx';
-import AuthLayout from '../../components/AuthLayout/AuthLayout.jsx';
+import Button from '../../components/Button/Button.tsx';
+import TextField from '../../components/TextField/TextField.tsx';
+import AuthLayout from '../../components/AuthLayout/AuthLayout.tsx';
 import styles from './ForgotPasswordPage.module.css';
 
-const STEP_CONTENT = {
+type Step = 'email' | 'code' | 'reset' | 'done';
+
+interface ForgotPasswordForm {
+  email: string;
+  tempPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
+const STEP_CONTENT: Record<Step, { title: string; subtitle: string }> = {
   email: {
     title: 'Mot de passe oublié',
     subtitle: "Indique ton e-mail, on t'envoie un mot de passe temporaire.",
@@ -26,32 +35,32 @@ const STEP_CONTENT = {
 
 function ForgotPasswordPage() {
   const navigate = useNavigate();
-  const [step, setStep] = useState('email');
-  const [form, setForm] = useState({
+  const [step, setStep] = useState<Step>('email');
+  const [form, setForm] = useState<ForgotPasswordForm>({
     email: '',
     tempPassword: '',
     newPassword: '',
     confirmNewPassword: '',
   });
 
-  const handleChange = (event) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleEmailSubmit = (event) => {
+  const handleEmailSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // TODO: appeler l'API pour envoyer un mot de passe temporaire par e-mail
     setStep('code');
   };
 
-  const handleCodeSubmit = (event) => {
+  const handleCodeSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // TODO: vérifier le mot de passe temporaire auprès de l'API
     setStep('reset');
   };
 
-  const handleResetSubmit = (event) => {
+  const handleResetSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // TODO: envoyer le nouveau mot de passe à l'API
     setStep('done');

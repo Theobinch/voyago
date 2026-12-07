@@ -4,7 +4,7 @@ Application web de planification de voyage en groupe, pensée pour les 18-29 ans
 
 ## Stack
 
-- **Frontend** : React + Vite
+- **Frontend** : React + Vite (TypeScript)
 - **Backend** : NestJS (TypeScript)
 
 ## Structure

@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import SignupPage from './pages/signup/SignupPage.jsx';
-import LoginPage from './pages/login/LoginPage.jsx';
-import ForgotPasswordPage from './pages/forgot-password/ForgotPasswordPage.jsx';
+import SignupPage from './pages/signup/SignupPage.tsx';
+import LoginPage from './pages/login/LoginPage.tsx';
+import ForgotPasswordPage from './pages/forgot-password/ForgotPasswordPage.tsx';
 
 function App() {
   return (
