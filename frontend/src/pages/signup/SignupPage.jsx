@@ -29,7 +29,7 @@ function SignupPage() {
     <div className={styles.page}>
       <TravelBackground />
       <div className={styles.logo}>
-        <span className={styles.logoIcon}>V</span>
+        <img src="/logo.png" alt="Voyago" className={styles.logoIcon} />
         <span className={styles.logoText}>Voyago</span>
       </div>
 

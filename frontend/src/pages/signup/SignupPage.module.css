@@ -25,13 +25,8 @@
 .logoIcon {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-primary);
-  color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
+  display: block;
+  object-fit: contain;
 }
 
 .logoText {
