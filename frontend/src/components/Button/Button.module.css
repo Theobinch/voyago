@@ -1,0 +1,32 @@
+.button {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.primary {
+  background: var(--color-black);
+  color: #fff;
+}
+
+.primary:hover {
+  opacity: 0.85;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.secondary:hover {
+  background: var(--color-input-bg);
+}
+
+.fullWidth {
+  width: 100%;
+}

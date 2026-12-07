@@ -1,0 +1,185 @@
+.background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Formes floues en fond, pour casser le blanc derrière le formulaire */
+.blob {
+  position: absolute;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.blob1 {
+  width: 480px;
+  height: 480px;
+  top: -12%;
+  left: -10%;
+  background: var(--color-blob-violet);
+  animation-name: vb-blob1;
+  animation-duration: 24.5s;
+}
+
+.blob2 {
+  width: 420px;
+  height: 420px;
+  bottom: -15%;
+  right: -8%;
+  background: var(--color-blob-blue);
+  animation-name: vb-blob2;
+  animation-duration: 28s;
+}
+
+.blob3 {
+  width: 380px;
+  height: 380px;
+  bottom: 5%;
+  left: 25%;
+  background: var(--color-blob-pink);
+  animation-name: vb-blob3;
+  animation-duration: 20s;
+}
+
+@keyframes vb-blob1 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    transform: translate(90px, 50px) scale(1.1) rotate(120deg);
+    border-radius: 30% 70% 60% 40% / 40% 60% 40% 60%;
+  }
+  100% {
+    transform: translate(130px, 90px) scale(1.2) rotate(200deg);
+    border-radius: 45% 55% 65% 35% / 55% 45% 55% 45%;
+  }
+}
+
+@keyframes vb-blob2 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 40% 60% 60% 40% / 70% 40% 60% 30%;
+  }
+  50% {
+    transform: translate(-70px, -50px) scale(1.05) rotate(-110deg);
+    border-radius: 65% 35% 40% 60% / 35% 65% 35% 65%;
+  }
+  100% {
+    transform: translate(-110px, -70px) scale(0.95) rotate(-200deg);
+    border-radius: 50% 50% 35% 65% / 60% 40% 60% 40%;
+  }
+}
+
+@keyframes vb-blob3 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 50% 50% 70% 30% / 40% 60% 40% 60%;
+  }
+  50% {
+    transform: translate(60px, -70px) scale(0.9) rotate(100deg);
+    border-radius: 35% 65% 40% 60% / 65% 35% 65% 35%;
+  }
+  100% {
+    transform: translate(90px, -110px) scale(1) rotate(180deg);
+    border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+  }
+}
+
+.planeGroup {
+  position: absolute;
+  inset: 0;
+}
+
+.plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 60px;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 2px 4px rgba(21, 19, 26, 0.2));
+}
+
+.planeIcon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Traînée : petits points qui suivent le même trajet que l'avion, en retard
+   et de plus en plus transparents (opacity posée sur le conteneur statique,
+   multipliée avec le fondu animé du point lui-même). */
+.trailWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.trailDot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.pathA {
+  animation-name: vb-path-a;
+}
+
+.pathB {
+  animation-name: vb-path-b;
+}
+
+.pathC {
+  animation-name: vb-path-c;
+}
+
+/* Chaque chemin est une ligne droite d'un bord de l'écran à l'autre, avec un
+   cap fixe (pas de rotation pendant le vol). Le vol n'occupe qu'une petite
+   partie du cycle : le reste du temps, l'avion est invisible, "au repos". */
+@keyframes vb-path-a {
+  0% { transform: translate(-15vw, -15vh) rotate(135deg); opacity: 0; }
+  4.6% { opacity: 1; }
+  26.2% { opacity: 1; }
+  30.8% { transform: translate(115vw, 115vh) rotate(135deg); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes vb-path-b {
+  0% { transform: translate(-15vw, 45vh) rotate(90deg); opacity: 0; }
+  4.4% { opacity: 1; }
+  25% { opacity: 1; }
+  29.4% { transform: translate(115vw, 45vh) rotate(90deg); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes vb-path-c {
+  0% { transform: translate(115vw, 115vh) rotate(315deg); opacity: 0; }
+  4.7% { opacity: 1; }
+  26.4% { opacity: 1; }
+  31% { transform: translate(-15vw, -15vh) rotate(315deg); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+
+  .plane,
+  .trailDot {
+    animation: none;
+    opacity: 0;
+  }
+}
