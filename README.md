@@ -1,16 +1,68 @@
-# React + Vite
+# Voyago
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web de planification de voyage en groupe, pensée pour les 18-29 ans et orientée tourisme responsable.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend** : React + Vite
+- **Backend** : NestJS (TypeScript)
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+voyago/
+├── frontend/   # Application React (Vite)
+└── backend/    # API NestJS
+```
 
-## Expanding the Oxlint configuration
+## Prérequis
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Node.js 20.19+ ou 22.12+
+- npm
+
+## Installation
+
+```bash
+git clone https://github.com/Theobinch/voyago.git
+cd voyago
+
+cd frontend
+npm install
+
+cd ../backend
+npm install
+```
+
+## Lancement en développement
+
+Dans deux terminaux séparés :
+
+```bash
+# Backend → http://localhost:3000
+cd backend
+npm run start:dev
+```
+
+```bash
+# Frontend → http://localhost:5173
+cd frontend
+npm run dev
+```
+
+## Build
+
+```bash
+cd frontend
+npm run build   # → frontend/dist
+
+cd ../backend
+npm run build   # → backend/dist
+```
+
+## Variables d'environnement
+
+Les fichiers `.env` ne sont pas versionnés.
+
+| Variable | Où      | Défaut | Description         |
+| -------- | ------- | ------ | ------------------- |
+| `PORT`   | backend | `3000` | Port de l'API NestJS |
